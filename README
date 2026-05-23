@@ -1,0 +1,27 @@
+st - simple terminal (Fork)
+--------------------
+st is a simple terminal emulator for X which sucks less.
+to this fork I added some features like scroll and Xresources
+
+Requirements
+------------
+In order to build st you need the Xlib header files.
+
+
+Installation
+------------
+Edit config.mk to match your local setup (st is installed into
+the /usr/local namespace by default).
+
+Afterwards enter the following command to build and install st (if
+necessary as root):
+
+    make clean install
+
+
+Running st
+----------
+If you did not install st with make clean install, you must compile
+the st 
+
+on my another repo about my window managers you can use that with Mod | Shift + Return
