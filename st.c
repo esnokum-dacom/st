@@ -21,6 +21,7 @@
 
 #include "st.h"
 #include "win.h"
+#include "graphics.h"
 
 #if defined(__linux)
 #include <pty.h>
@@ -38,6 +39,10 @@
 #define STR_BUF_SIZ ESC_BUF_SIZ
 #define STR_ARG_SIZ ESC_ARG_SIZ
 #define HISTSIZE 2000
+
+/* PUA character used as an image placeholder */
+#define IMAGE_PLACEHOLDER_CHAR 0x10EEEE
+#define IMAGE_PLACEHOLDER_CHAR_OLD 0xEEEE
 
 /* macros */
 #define IS_SET(flag) ((term.mode & (flag)) != 0)
@@ -221,7 +226,6 @@ static Rune utf8decodebyte(char, size_t *);
 static char utf8encodebyte(Rune, size_t);
 static size_t utf8validate(Rune *, size_t);
 
-static char *base64dec(const char *);
 static char base64dec_getc(const char **);
 
 static ssize_t xwrite(int, const char *, size_t);
@@ -2777,4 +2781,10 @@ int trt_kbdselect(KeySym ksym, char *buf, int len) {
   }
   quant = 0;
   return 0;
+}
+
+Glyph
+getglyphat(int col, int row)
+{
+	return term.line[row][col];
 }
