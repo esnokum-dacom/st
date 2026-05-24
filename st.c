@@ -454,9 +454,6 @@ void selnormalize(void) {
   sel.nb.y = MIN(sel.ob.y, sel.oe.y);
   sel.ne.y = MAX(sel.ob.y, sel.oe.y);
 
-  selsnap(&sel.nb.x, &sel.nb.y, -1);
-  selsnap(&sel.ne.x, &sel.ne.y, +1);
-
   /* expand selection over line breaks */
   if (sel.type == SEL_RECTANGULAR)
     return;
