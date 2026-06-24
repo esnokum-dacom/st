@@ -6,7 +6,7 @@
  * font: see http://freedesktop.org/software/fontconfig/fontconfig-user.html
  */
 static char *font =
-    "JetBrainsMono Nerd Font:pixelsize=12:antialias=true:autohint=true";
+    "Firacode Nerd Font:pixelsize=12:antialias=true:autohint=true";
 static int borderpx = 2;
 
 /* How to align the content in the window when the size of the terminal
@@ -253,10 +253,6 @@ static Shortcut shortcuts[] = {
     {TERMMOD, XK_v, keyboard_select, {.i = 0}},
     {ShiftMask, XK_Insert, selpaste, {.i = 0}},
     {TERMMOD, XK_Num_Lock, numlock, {.i = 0}},
-    {MODKEY, XK_k, kscrollup, {.i = 1}},
-    {MODKEY, XK_j, kscrolldown, {.i = 1}},
-    {MODKEY, XK_Up, kscrollup, {.i = -1}},
-    {MODKEY, XK_Down, kscrolldown, {.i = -1}},
 };
 
 /*
